@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Designer & Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            padding: 60px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .header .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            margin-top: -30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-card .icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .skill-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .skill-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-image {
+            height: 200px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .project-content p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .about-text strong {
+            color: #2c3e50;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 20px;
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+                margin-top: -20px;
+            }
+            
+            .section h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Your Name</h1>
+            <p class="subtitle">Expert Graphic Designer | 300+ Social Posts | 100+ Hoardings & Banners | Book & Print Specialist</p>
+            <div class="cta-buttons">
+                <a href="#portfolio" class="btn">View My Work</a>
+                <a href="#contact" class="btn">Let's Talk</a>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="section" id="about">
+                <h2>About Me</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Hello! I'm a <strong>versatile graphic designer with extensive experience across print and digital media</strong>. From massive outdoor hoardings to intricate book layouts, I've designed over 500+ projects including social media campaigns, large-format printing, and brand identity systems.</p>
+                        
+                        <p>What makes me unique? I have proven expertise in both <strong>high-impact large format designs</strong> (100+ hoardings and banners) and <strong>high-volume digital content</strong> (300+ social posts). Whether you need a billboard that stops traffic or a social media campaign that drives engagement, I deliver results.</p>
+                        
+                        <p><strong>My expertise spans:</strong> Religious and devotional content, commercial advertising, print design, digital marketing materials, and complete brand identity systems.</p>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Total Projects</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Hoardings & Banners</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">20+</span>
+                            <span class="stat-label">Logos Created</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="skills">
+                <h2>My Expertise</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <span class="icon">🏪</span>
+                        <h3>Large Format Print Design</h3>
+                        <p>100+ hoardings, banners, and outdoor advertising. Expert in high-resolution design, color management, and print specifications.</p>
+                    </div>
+                    <div class="skill-card">
+                        <span class="icon">📱</span>
+                        <h3>Digital & Social Media</h3>
+                        <p>300+ social media posts, YouTube thumbnails, and digital marketing materials with proven engagement rates.</p>
+                    </div>
+                    <div class="skill-card">
+                        <span class="icon">📚</span>
+                        <h3>Publishing & Print</h3>
+                        <p>Complete book design (5+ titles), citation formatting, typography, and print-ready file preparation for professional publishing.</p>
+                    </div>
+                    <div class="skill-card">
+                        <span class="icon">🎨</span>
+                        <h3>Brand Identity & Logos</h3>
+                        <p>20+ custom logos and complete brand identity systems. Expert in Canva Pro and advanced design techniques.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="portfolio">
+                <h2>Featured Projects</h2>
+                <div class="portfolio-grid">
+                    <div class="project-card">
+                        <div class="project-image">🏪 100+ Hoardings & Banners</div>
+                        <div class="project-content">
+                            <h3>Large Format Advertising Campaign</h3>
+                            <p>Designed 100+ outdoor hoardings, banners, and flex displays for various businesses. Expert in high-resolution design and print specifications.</p>
+                            <div class="project-tags">
+                                <span class="tag">Outdoor Advertising</span>
+                                <span class="tag">Large Format Print</span>
+                                <span class="tag">Flex Banners</span>
+                                <span class="tag">Commercial Design</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">📚 Complete Book Series</div>
+                        <div class="project-content">
+                            <h3>Book Design & Publishing</h3>
+                            <p>Designed 5+ complete books including covers, interior layouts, citations, and print-ready files. Specialized in devotional and educational content.</p>
+                            <div class="project-tags">
+                                <span class="tag">Book Design</span>
+                                <span class="tag">Typography</span>
+                                <span class="tag">Citation Formatting</span>
+                                <span class="tag">Print Production</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-image">📱 Digital Content Suite</div>
+                        <div class="project-content">
+                            <h3>300+ Social Media & Digital Designs</h3>
+                            <p>High-volume digital content creation including social media posts, YouTube thumbnails, and 20+ custom logos with consistent branding.</p>
+                            <div class="project-tags">
+                                <span class="tag">Social Media</span>
+                                <span class="tag">Logo Design</span>
+                                <span class="tag">YouTube Thumbnails</span>
+                                <span class="tag">Brand Identity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="services">
+                <h2>Services & Pricing</h2>
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>Large Format Print Design</h3>
+                        <p><strong>$100 - $500 per piece</strong></p>
+                        <p>Hoardings, banners, flex displays, and outdoor advertising. High-resolution, print-ready designs.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Complete Book Design</h3>
+                        <p><strong>$400 - $1,500</strong></p>
+                        <p>Cover design, interior layout, typography, citations, and complete print-ready package.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Logo & Brand Identity</h3>
+                        <p><strong>$150 - $600</strong></p>
+                        <p>Custom logo design, brand guidelines, and complete visual identity systems.</p>
+                    </div>
+                    <div class="skill-card">
+                        <h3>Social Media Content Packs</h3>
+                        <p><strong>$200 - $800</strong></p>
+                        <p>Bulk social media designs (20-100 posts) with consistent branding and high engagement optimization.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="contact">
+                <h2>Let's Work Together</h2>
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project">Project Type</label>
+                        <select id="project" name="project" style="width: 100%; padding: 15px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 1rem;">
+                            <option value="">Select a service...</option>
+                            <option value="logo">Logo & Brand Identity</option>
+                            <option value="website">Website Design + Development</option>
+                            <option value="templates">Template Creation</option>
+                            <option value="consultation">Consultation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="budget">Budget Range</label>
+                        <select id="budget" name="budget" style="width: 100%; padding: 15px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 1rem;">
+                            <option value="">Select budget...</option>
+                            <option value="under-500">Under $500</option>
+                            <option value="500-1000">$500 - $1,000</option>
+                            <option value="1000-2500">$1,000 - $2,500</option>
+                            <option value="2500-plus">$2,500+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details *</label>
+                        <textarea id="message" name="message" placeholder="Tell me about your project, goals, timeline, and any specific requirements..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                project: formData.get('project'),
+                budget: formData.get('budget'),
+                message: formData.get('message')
+            };
+            
+            // Show success message
+            alert('Thank you for your message! I\'ll get back to you within 24 hours.');
+            
+            // Reset form
+            event.target.reset();
+            
+            // In a real implementation, you would send this data to your server
+            console.log('Form data:', data);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll animations
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.skill-card, .project-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize animations
+        document.querySelectorAll('.skill-card, .project-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+    </script>
+</body>
+</html>
